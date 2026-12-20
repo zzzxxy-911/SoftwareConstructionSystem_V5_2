@@ -14,7 +14,9 @@ import java.util.List;
 public class DBReserveRecordDao implements ReserveRecordDao {
     private static final DBReserveRecordDao INSTANCE = new DBReserveRecordDao();
     private DBReserveRecordDao() {}
-    public static DBReserveRecordDao getInstance() { return INSTANCE; }
+    public static DBReserveRecordDao getInstance() {
+        return INSTANCE;
+    }
 
     private Connection getConnection() {
         try {
@@ -29,7 +31,9 @@ public class DBReserveRecordDao implements ReserveRecordDao {
     @Override
     public List<ReserveRecord> findAllReserves() {
         List<ReserveRecord> list = new ArrayList<>();
-        String sql = "SELECT record_id, resource_id, applicant_username, apply_time, reserve_start_time, reserve_end_time, status, remark, reject_reason, audit_time FROM reserve_record";
+        String sql = "SELECT record_id, resource_id, applicant_username, apply_time, " +
+                "reserve_start_time, reserve_end_time, status, remark, " +
+                "reject_reason, audit_time FROM reserve_record";
         try (Connection conn = getConnection();
              PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
@@ -58,7 +62,9 @@ public class DBReserveRecordDao implements ReserveRecordDao {
     @Override
     public void saveAllReserves(List<ReserveRecord> list) {
         String deleteSql = "DELETE FROM reserve_record";
-        String insertSql = "INSERT INTO reserve_record(record_id, resource_id, applicant_username, apply_time, reserve_start_time, reserve_end_time, status, remark, reject_reason, audit_time) VALUES(?,?,?,?,?,?,?,?,?,?)";
+        String insertSql = "INSERT INTO reserve_record(record_id, resource_id, " +
+                "applicant_username, apply_time, reserve_start_time, reserve_end_time, " +
+                "status, remark, reject_reason, audit_time) VALUES(?,?,?,?,?,?,?,?,?,?)";
         try (Connection conn = getConnection()) {
             conn.setAutoCommit(false);
             try (PreparedStatement del = conn.prepareStatement(deleteSql)) {
@@ -75,7 +81,8 @@ public class DBReserveRecordDao implements ReserveRecordDao {
                     ins.setString(7, r.getStatus().name());
                     ins.setString(8, r.getRemark());
                     ins.setString(9, r.getRejectReason());
-                    ins.setTimestamp(10, r.getAuditTime() == null ? null : Timestamp.valueOf(r.getAuditTime()));
+                    ins.setTimestamp(10, r.getAuditTime() == null ? null :
+                            Timestamp.valueOf(r.getAuditTime()));
                     ins.addBatch();
                 }
                 ins.executeBatch();

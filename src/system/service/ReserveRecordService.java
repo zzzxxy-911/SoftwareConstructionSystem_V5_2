@@ -59,7 +59,8 @@ public class ReserveRecordService {
             }
 
             String recordId = UUID.randomUUID().toString().substring(0, 8).toUpperCase();
-            records.add(new ReserveRecord(recordId, resourceId, username, LocalDateTime.now(), start, end, ReserveStatus.PENDING, remark));
+            records.add(new ReserveRecord(recordId, resourceId, username, LocalDateTime.now(), start,
+                    end, ReserveStatus.PENDING, remark));
             reserveDao.saveAllReserves(records);
             return Result.success("预约申请已提交！单号：" + recordId);
         }
