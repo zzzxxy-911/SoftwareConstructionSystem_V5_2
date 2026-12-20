@@ -1,1 +1,2 @@
 84CCB6DF,room2,教室,AVAILABLE,大堂,无
+5C46A39C,room4,教室,AVAILABLE,教学楼,无

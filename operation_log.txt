@@ -5,3 +5,10 @@ D0DE3023,未登录,2026-12-19T17:13:12.346,system.service.UserService.executeLog
 552BEA6F,未登录,2026-12-19T22:59:26.280,system.service.UserService.executeLogin,用户登录,[zxy, 123456],Result{success=true, msg=登录成功！欢迎，zxy, data=system.entity.User@5ce65a89},
 825D1B0A,zxy,2026-12-19T22:59:51.111,system.service.ResourceService.addResource,新增校园资源,[room2, 教室, 大堂, 无],Result{success=true, msg=新增成功，ID：84CCB6DF, data=null},
 7C1B13EC,未登录,2026-12-20T14:24:18.745,system.service.UserService.executeLogin,用户登录,[zxy, 123456],Result{success=true, msg=登录成功！欢迎，zxy, data=system.entity.User@5ce65a89},
+861533B1,未登录,2026-12-20T18:39:09.397,system.service.UserService.executeLogin,用户登录,[zxy, 123456],Result{success=true, msg=登录成功！欢迎，zxy, data=system.entity.User@6e2c634b},
+D2760279,zxy,2026-12-20T18:45:43.308,system.service.ResourceService.addResource,新增校园资源,[room4, 教室, 教学楼, 无],Result{success=true, msg=新增成功，ID：5C46A39C, data=null},
+D6379716,未登录,2026-12-20T18:47:17.937,system.service.UserService.executeLogin,用户登录,[zxy, 123456],Result{success=true, msg=登录成功！欢迎，zxy, data=system.entity.User@6e2c634b},
+C7FECC17,未登录,2026-12-20T18:58:33.622,system.service.UserService.executeLogin,用户登录,[zxy, 123456],Result{success=false, msg=用户不存在！, data=null},用户不存在！
+E86EA720,未登录,2026-12-20T18:58:45.677,system.service.UserService.executeRegister,用户注册,[zxy, 123456, admin],,
+C073DD1E,未登录,2026-12-20T19:01:18.299,system.service.UserService.executeRegister,用户注册,[zxy, 123456, admin],Result{success=false, msg=账号已存在！, data=null},账号已存在！
+A437FB55,未登录,2026-12-20T19:01:27.117,system.service.UserService.executeLogin,用户登录,[zxy, 123456],Result{success=true, msg=登录成功！欢迎，zxy, data=system.entity.User@74650e52},

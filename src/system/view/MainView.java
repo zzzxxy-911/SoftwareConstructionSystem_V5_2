@@ -60,10 +60,16 @@ public class MainView {
 
     /** 公共结果打印方法 */
     public void printResult(Result<?> result) {
+        if (result == null) {
+            System.out.println("【失败】无返回结果");
+            return;
+        }
         if (result.isSuccess()) {
             System.out.println("【成功】" + result.getMsg());
             if (result.getData() instanceof java.util.List) {
-                for (Object obj : (java.util.List<?>) result.getData()) System.out.println(obj);
+                for (Object obj : (java.util.List<?>) result.getData()) {
+                    System.out.println(obj);
+                }
             } else if (result.getData() != null) {
                 System.out.println(result.getData());
             }
